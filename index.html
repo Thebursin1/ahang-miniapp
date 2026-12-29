@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>آرشیو آهنگ قدیم</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#160c0a;--bg2:#22120f;--card:#2b1713;--line:#4a2a20;--gold:#d9ad55;--gold2:#f3d58c;--cream:#f4e7cc;--mute:#b89c7e;--red:#9b1d1d;--red2:#c23a2a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--cream);font-family:Vazirmatn,Tahoma,sans-serif;font-size:15px}
+body{background:radial-gradient(circle at 50% -10%,#3a1a12 0,var(--bg) 55%) fixed;min-height:100vh;padding-bottom:84px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3,.disp{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;letter-spacing:0}
+header{padding:18px 16px 8px;display:flex;align-items:center;gap:14px}
+.vinyl{width:74px;height:74px;border-radius:50%;flex:none;position:relative;animation:spin 6s linear infinite;
+ background:repeating-radial-gradient(circle,#111 0 2px,#1c1c1c 2px 4px);box-shadow:0 0 0 2px #000,0 6px 18px #0009}
+.vinyl:after{content:"";position:absolute;inset:25px;border-radius:50%;background:radial-gradient(circle,#000 0 3px,var(--red) 4px 100%);box-shadow:inset 0 0 0 2px var(--gold)}
+.paused .vinyl{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+header h1{margin:0;font-size:30px;color:var(--gold2);text-shadow:0 2px 0 #000}
+header p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.ann{margin:6px 14px 4px;padding:10px 14px;border:1px dashed var(--gold);border-radius:12px;background:#3a1d14;color:var(--gold2);font-size:14px;line-height:1.8}
+.search{position:sticky;top:0;z-index:5;padding:10px 14px;background:linear-gradient(var(--bg) 70%,transparent)}
+.search input{width:100%;padding:13px 44px 13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23d9ad55' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M13 13l5 5'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--cream);font:inherit;outline:none}
+.search input:focus{border-color:var(--gold)}
+.wrap{padding:0 14px}
+.sec{margin:18px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+.sec h2{margin:0;font-size:22px;color:var(--gold)}
+.sec a{color:var(--mute);font-size:13px;text-decoration:none}
+.feat{position:relative;border-radius:18px;padding:16px;background:linear-gradient(135deg,#5a1414,#2b1210 60%);border:1px solid #7a3324;overflow:hidden;display:flex;gap:14px;align-items:center}
+.feat .tag{font-size:12px;color:var(--gold2);opacity:.9}
+.feat h3{margin:4px 0;font-size:24px}
+.feat .s{color:var(--mute);font-size:14px}
+.feat .vinyl{width:64px;height:64px}
+.feat .vinyl:after{inset:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:10px 14px;font:600 14px Vazirmatn,sans-serif;cursor:pointer;color:#1a0d08;background:linear-gradient(var(--gold2),var(--gold))}
+.btn.ghost{background:var(--card);color:var(--cream);border:1px solid var(--line)}
+.btn.red{background:linear-gradient(var(--red2),var(--red));color:#fff}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;width:86px;text-align:center;cursor:pointer}
+.mono{width:66px;height:66px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;font:28px Lalezar,sans-serif;color:var(--gold2);
+ background:radial-gradient(circle at 35% 30%,#6b2418,#2a110d);box-shadow:0 0 0 2px var(--gold),0 4px 12px #000a}
+.chip span{font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px}
+.list{display:flex;flex-direction:column;gap:8px}
+.song{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer}
+.song:active{transform:scale(.99);border-color:var(--gold)}
+.song .n{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--gold);border:1px solid var(--line)}
+.song .t{flex:1;min-width:0}
+.song .t b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song .t small{color:var(--mute)}
+.ic{background:none;border:0;color:var(--gold);font-size:20px;padding:4px 6px;cursor:pointer}
+.hero{text-align:center;padding:8px 0 4px}
+.hero .mono{width:96px;height:96px;font-size:44px}
+.hero h2{font-size:32px;margin:8px 0 2px;color:var(--gold2)}
+.hero p{color:var(--mute);margin:4px 12px;line-height:1.8;font-size:14px}
+.empty{text-align:center;color:var(--mute);padding:40px 10px;line-height:2}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#120907f2;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(8px);z-index:9}
+nav button{flex:1;background:none;border:0;color:var(--mute);font:12px Vazirmatn,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 0}
+nav button i{font-style:normal;font-size:20px;filter:grayscale(1) opacity(.7)}
+nav button.on{color:var(--gold2)}
+nav button.on i{filter:none}
+.sheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:20}
+.sheet.on{display:flex}
+.sheet .box{width:100%;background:var(--bg2);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border-top:2px solid var(--gold);animation:up .2s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h3{margin:0 0 2px;font-size:24px;color:var(--gold2)}
+.sheet .sub{color:var(--mute);margin-bottom:14px}
+.sheet .btns{display:grid;gap:10px}
+.admin .btns{grid-template-columns:1fr 1fr}
+.note{color:var(--mute);font-size:12.5px;line-height:1.9;margin-top:12px}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--gold2);color:#1a0d08;padding:9px 16px;border-radius:20px;font-weight:600;display:none;z-index:30}
+.more{display:block;margin:12px auto 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="vinyl" id="hv"></div>
+  <div><h1>آرشیو آهنگ قدیم</h1><p id="stat">در حال آوردن آرشیو…</p></div>
+</header>
+<div id="ann"></div>
+<div class="search"><input id="q" type="search" placeholder="اسم خواننده یا آهنگ… (فینگلیش هم می‌شه)" autocomplete="off"></div>
+<main class="wrap" id="view"></main>
+
+<nav id="nav">
+  <button data-tab="home" class="on"><i>🏠</i>خانه</button>
+  <button data-tab="singers"><i>🎤</i>خواننده‌ها</button>
+  <button data-tab="favs"><i>❤️</i>علاقه‌مندی</button>
+  <button data-tab="recent"><i>🕘</i>اخیر</button>
+  <button data-tab="admin" id="admTab" style="display:none"><i>🛠</i>مدیریت</button>
+</nav>
+
+<div class="sheet" id="sheet"><div class="box" id="sheetBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const tg = window.Telegram && Telegram.WebApp; const inTg = tg && tg.platform && tg.platform !== 'unknown';
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#160c0a'); tg.setBackgroundColor('#160c0a'); } catch (e) {} }
+const $ = s => document.querySelector(s), FA = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const norm = t => (t || '').replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/ة/g, 'ه').replace(/[أآ]/g, 'ا').toLowerCase().replace(/[\s\u200c\-_.]+/g, ' ').trim();
+let D, SONGS = [], BY = {}, tab = 'home', singerOpen = null, limit = 60;
+const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem('ah_' + k) || '[]'); } catch (e) { return []; } },
+  set(k, v) { localStorage.setItem('ah_' + k, JSON.stringify(v)); try { tg && tg.CloudStorage && tg.CloudStorage.setItem(k, JSON.stringify(v.slice(0, 200))); } catch (e) {} }
+};
+function cloudLoad(k) {
+  return new Promise(r => { try { tg.CloudStorage.getItem(k, (e, v) => { if (!e && v) { try { const a = JSON.parse(v); if (a.length >= store.get(k).length) localStorage.setItem('ah_' + k, v); } catch (x) {} } r(); }); } catch (e) { r(); } });
+}
+function toast(t) { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(el._t); el._t = setTimeout(() => el.style.display = 'none', 1800); }
+function haptic(k) { try { tg.HapticFeedback.impactOccurred(k || 'light'); } catch (e) {} }
+
+// send a command to the bot: keyboard-launched app → sendData, otherwise a deep link (/start <cmd>)
+function go(cmd) {
+  haptic('medium');
+  if (inTg && !(tg.initDataUnsafe && tg.initDataUnsafe.query_id) && !user) { tg.sendData(JSON.stringify({cmd})); return; }
+  const url = `https://t.me/${D.bot}` + (cmd ? `?start=${cmd}` : '');
+  if (inTg) tg.openTelegramLink(url); else window.open(url, '_blank');
+}
+function play(id) {
+  const r = store.get('recent').filter(x => x !== id); r.unshift(id); store.set('recent', r.slice(0, 100));
+  go('s_' + id);
+}
+function toggleFav(id) {
+  let f = store.get('favs'); const on = !f.includes(id);
+  f = on ? [id, ...f] : f.filter(x => x !== id); store.set('favs', f); haptic(); toast(on ? '❤️ اضافه شد' : 'برداشته شد'); render();
+}
+
+function songRow(e, i) {
+  const fav = store.get('favs').includes(e.id);
+  return `<div class="song" onclick="openSong('${e.id}')"><div class="n">${i != null ? FA(i + 1) : '♪'}</div>
+   <div class="t"><b>${esc(e.t)}</b><small>${esc(e.s)}</small></div>
+   <button class="ic" onclick="event.stopPropagation();toggleFav('${e.id}')">${fav ? '❤️' : '🤍'}</button></div>`;
+}
+function list(arr, numbered = true) {
+  if (!arr.length) return '<div class="empty">چیزی اینجا نیست.</div>';
+  return `<div class="list">${arr.slice(0, limit).map((e, i) => songRow(e, numbered ? i : null)).join('')}</div>` +
+    (arr.length > limit ? `<button class="btn ghost more" onclick="limit+=60;render()">بیشتر (${FA(arr.length - limit)} آهنگ دیگه)</button>` : '');
+}
+const mono = s => `<div class="mono">${esc(s.n.replace(/^(ا|آ)/, 'آ')[0])}</div>`;
+
+function openSong(id) {
+  const e = BY[id], adm = isAdmin(); haptic();
+  $('#sheetBox').innerHTML = `<h3>${esc(e.t)}</h3><div class="sub">🎤 ${esc(e.s)}</div><div class="btns">
+    <button class="btn" onclick="play('${id}');closeSheet()">🎧 بفرست توی چت ربات</button>
+    <button class="btn ghost" onclick="openSinger(${e.si});closeSheet()">🎤 همهٔ آهنگ‌های ${esc(e.s)}</button>
+    <button class="btn ghost" onclick="share('${id}')">💌 بفرست برای دوستت</button>
+    ${adm ? `<div class="row2" style="margin:0"><button class="btn red" onclick="go('pc_${id}');closeSheet()">📢 پست در کانال</button>
+    <button class="btn red" onclick="go('ft_${id}');closeSheet()">⭐ آهنگ ویژه</button></div>` : ''}</div>`;
+  $('#sheet').classList.add('on');
+}
+function share(id) {
+  const e = BY[id];
+  if (inTg && tg.switchInlineQuery) { tg.switchInlineQuery(e.t, ['users', 'groups', 'channels']); return; }
+  window.open(`https://t.me/share/url?url=${encodeURIComponent('https://t.me/' + D.bot + '?start=s_' + id)}&text=${encodeURIComponent('🎧 ' + e.s + ' | ' + e.t)}`);
+}
+function closeSheet() { $('#sheet').classList.remove('on'); }
+$('#sheet').onclick = e => { if (e.target.id === 'sheet') closeSheet(); };
+function openSinger(i) { singerOpen = i; tab = 'singers'; limit = 200; $('#q').value = ''; setNav(); render(); window.scrollTo(0, 0); }
+
+function isAdmin() { return (user && D.admins.includes(user.id)) || location.hash.includes('admin'); }
+function search(q) {
+  q = norm(q); const w = q.split(' ').filter(Boolean); if (!w.length) return [];
+  const hit = SONGS.filter(e => w.every(x => e.k.includes(x)));
+  hit.sort((a, b) => (norm(a.t) !== q) - (norm(b.t) !== q) || (!norm(a.t).startsWith(q)) - (!norm(b.t).startsWith(q)) || (D.rank[b.id] || 0) - (D.rank[a.id] || 0));
+  return hit;
+}
+
+function render() {
+  const v = $('#view'), q = $('#q').value.trim();
+  if (q) {
+    const sg = D.singers.map((s, i) => ({...s, i})).filter(s => norm(s.n).includes(norm(q)));
+    const r = search(q);
+    v.innerHTML = (sg.length ? `<div class="sec"><h2>خواننده‌ها</h2></div><div class="chips">${sg.map(s => `<div class="chip" onclick="openSinger(${s.i})">${mono(s)}<span>${esc(s.n)}</span></div>`).join('')}</div>` : '') +
+      `<div class="sec"><h2>آهنگ‌ها</h2><a>${FA(r.length)} نتیجه</a></div>` + (r.length ? list(r) : '<div class="empty">پیدا نشد 😔<br>کوتاه‌تر یا جور دیگه بنویس.</div>');
+    return;
+  }
+  if (tab === 'home') {
+    const f = D.featured && BY[D.featured], top = D.top.map(i => BY[i]).filter(Boolean);
+    const popular = D.singers.map((s, i) => ({...s, i})).sort((a, b) => b.c - a.c).slice(0, 14);
+    v.innerHTML = (f ? `<div class="sec"><h2>⭐ آهنگ ویژه</h2></div><div class="feat" onclick="openSong('${f.id}')"><div class="vinyl"></div>
+        <div><div class="tag">پیشنهاد امروز آهنگ قدیم</div><h3>${esc(f.t)}</h3><div class="s">🎤 ${esc(f.s)}</div></div></div>` : '') +
+      `<div class="row2"><button class="btn" onclick="randomSong()">🎲 یه آهنگ شانسی</button><button class="btn ghost" onclick="go('')">🤖 ربات آرشیو</button></div>` +
+      `<div class="sec"><h2>🎤 خواننده‌های محبوب</h2><a href="#" onclick="tab='singers';setNav();render();return false">همه ←</a></div>
+       <div class="chips">${popular.map(s => `<div class="chip" onclick="openSinger(${s.i})">${mono(s)}<span>${esc(s.n)}</span></div>`).join('')}</div>` +
+      `<div class="sec"><h2>🔥 پرطرفدارها</h2></div>` + (top.length >= 5 ? list(top) : list(shuffleDaily().slice(0, 20), false)) +
+      `<p class="note" style="text-align:center">📢 کانال: <a style="color:var(--gold)" href="#" onclick="openCh();return false">@${D.channel}</a></p>`;
+  } else if (tab === 'singers') {
+    if (singerOpen != null) {
+      const s = D.singers[singerOpen], arr = SONGS.filter(e => e.si === singerOpen);
+      v.innerHTML = `<div class="sec"><a href="#" onclick="singerOpen=null;render();return false">→ همهٔ خواننده‌ها</a></div>
+        <div class="hero">${mono(s)}<h2>${esc(s.n)}</h2>${s.bio ? `<p>${esc(s.bio)}</p>` : ''}<p>${FA(s.c)} آهنگ</p>
+        <div class="row2"><button class="btn" onclick="go('al_${singerOpen}')">📀 فول آلبوم</button><button class="btn ghost" onclick="play(arr0(${singerOpen}))">🎲 یه آهنگ شانسی</button></div></div>
+        <div class="sec"><h2>آهنگ‌ها</h2></div>` + list(arr);
+    } else {
+      v.innerHTML = `<div class="sec"><h2>🎤 همهٔ خواننده‌ها</h2><a>${FA(D.singers.length)} خواننده</a></div>
+        <div class="grid">${D.singers.map((s, i) => `<div class="chip" style="width:auto" onclick="openSinger(${i})">${mono(s)}<span>${esc(s.n)}</span><span style="color:var(--mute);font-size:11px">${FA(s.c)} آهنگ</span></div>`).join('')}</div>`;
+    }
+  } else if (tab === 'favs') {
+    const f = store.get('favs').map(i => BY[i]).filter(Boolean);
+    v.innerHTML = `<div class="sec"><h2>❤️ علاقه‌مندی‌ها</h2><a>${FA(f.length)} آهنگ</a></div>` + (f.length ? list(f) : '<div class="empty">هنوز چیزی نیست.<br>کنار هر آهنگ 🤍 رو بزن.</div>');
+  } else if (tab === 'recent') {
+    const r = store.get('recent').map(i => BY[i]).filter(Boolean);
+    v.innerHTML = `<div class="sec"><h2>🕘 آخرین آهنگ‌هایی که گرفتی</h2></div>` + (r.length ? list(r) : '<div class="empty">هنوز آهنگی نگرفتی.</div>');
+  } else if (tab === 'admin') {
+    v.innerHTML = `<div class="sec"><h2>🛠 مدیریت</h2><a>به‌روز: ${FA((D.updated || '').slice(5, 16).replace('T', ' '))}</a></div>
+      <div class="admin"><div class="btns">
+        <button class="btn red" onclick="go('adm_today')">📢 پست امروز</button><button class="btn ghost" onclick="go('adm_queue')">📋 صف کانال</button>
+        <button class="btn ghost" onclick="go('adm_status')">📊 آمار و وضعیت</button><button class="btn ghost" onclick="go('adm_mode')">🔀 کانال تست / اصلی</button>
+        <button class="btn ghost" onclick="go('adm_announce')">📣 اعلان بالای مینی‌اپ</button><button class="btn ghost" onclick="go('adm_unfeature')">⭐ برداشتن آهنگ ویژه</button>
+        <button class="btn ghost" onclick="go('adm_join')">🔒 عضویت اجباری روشن/خاموش</button><button class="btn ghost" onclick="go('adm_publish')">🔄 به‌روزرسانی مینی‌اپ</button>
+      </div></div>
+      <p class="note">• روی هر آهنگ بزن ← «📢 پست در کانال» (کپشن و زمان در چت ربات) یا «⭐ آهنگ ویژه» (بالای صفحهٔ اول مینی‌اپ).<br>
+      • هر دستور در چت ربات اجرا می‌شه و ربات جواب می‌ده. فقط مدیرها می‌تونن؛ ربات برای بقیه اجرا نمی‌کنه.<br>
+      • تغییرات مینی‌اپ (ویژه، اعلان) ۱-۲ دقیقه بعد دیده می‌شه.</p>`;
+  }
+}
+function arr0(i) { const a = SONGS.filter(e => e.si === i); return a[Math.floor(Math.random() * a.length)].id; }
+function randomSong() { const e = SONGS[Math.floor(Math.random() * SONGS.length)]; openSong(e.id); }
+function shuffleDaily() { const d = new Date().toISOString().slice(0, 10); let h = 0; for (const c of d) h = (h * 31 + c.charCodeAt(0)) | 0;
+  return [...SONGS].sort((a, b) => ((parseInt(a.id, 16) ^ h) >>> 0) - ((parseInt(b.id, 16) ^ h) >>> 0)); }
+function openCh() { const u = 'https://t.me/' + D.channel; inTg ? tg.openTelegramLink(u) : window.open(u); }
+function setNav() { document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab)); }
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { tab = b.dataset.tab; singerOpen = null; limit = 60; $('#q').value = ''; setNav(); render(); window.scrollTo(0, 0); haptic(); });
+let qt; $('#q').oninput = () => { clearTimeout(qt); qt = setTimeout(() => { limit = 60; render(); }, 120); };
+
+(async () => {
+  D = await (await fetch('data.json?v=' + Date.now())).json();
+  D.rank = {}; D.top.forEach((id, i) => D.rank[id] = 100 - i);
+  SONGS = D.songs.map(([id, si, t, a]) => { const s = D.singers[si].n; return BY[id] = {id, si, t, s, k: norm(s + ' ' + t + ' ' + a)}; });
+  $('#stat').textContent = `${FA(SONGS.length)} آهنگ از ${FA(D.singers.length)} خواننده`;
+  if (D.announce) $('#ann').innerHTML = `<div class="ann">📣 ${esc(D.announce)}</div>`;
+  if (isAdmin()) $('#admTab').style.display = '';
+  if (inTg && tg.CloudStorage) { await cloudLoad('favs'); await cloudLoad('recent'); }
+  const sp = tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param;
+  if (sp && sp.startsWith('sg_')) openSinger(+sp.slice(3)); else render();
+})();
+</script>
+</body>
+</html>
